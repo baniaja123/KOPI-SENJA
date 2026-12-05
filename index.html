@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Kopi Senja Surakarta — Menikmati senja, merayakan cerita bersama secangkir kopi pilihan, sajian breakfast &amp; brunch, dan suasana kafe yang hangat setiap hari."
+  />
+  <title>Kopi Senja – Menikmati Senja, Merayakan Cerita</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-kopi-senja.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <site-header active="beranda"></site-header>
+
+  <main>
+    <!-- Section 1: Hero Banner -->
+    <section class="hero-section" id="beranda" aria-label="Hero Kopi Senja">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <img
+          src="assets/images/logo-kopi-senja.svg"
+          alt="Logo Kopi Senja Surakarta"
+          class="hero-logo"
+          width="176"
+          height="112"
+        />
+        <h1 class="hero-title">KOPI SENJA</h1>
+        <p class="hero-subtitle">MENIKMATI SENJA, MERAYAKAN CERITA</p>
+        <p class="hero-description">
+          Di antara hangatnya cahaya senja yang mulai redup, biarkan secangkir kopi menjadi teman terbaik untuk setiap cerita dan momen berharga Anda.
+        </p>
+        <div class="hero-buttons">
+          <a href="lokasi.html" class="btn btn-outline-light">LOKASI KAMI</a>
+          <a href="menu.html" class="btn btn-primary">LIHAT MENU</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Quote & 3 Kartu Kategori -->
+    <section class="categories-section" id="menu">
+      <div class="container">
+        <h2 class="quote-heading">
+          “Jangan biarkan senja berlalu begitu saja, temani dengan secangkir kopi pilihan kami.”
+        </h2>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <a href="menu.html?kategori=breakfast" class="category-image-wrap">
+              <img
+                src="assets/images/cat-breakfast.jpg"
+                alt="Croissant hangat, roti panggang alpukat, dan latte di meja kayu Kopi Senja"
+                class="category-image"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="category-title">BREAKFAST &amp; BRUNCH</h3>
+            <p class="category-desc">
+              Awali hari dengan sajian sarapan dan brunch hangat, mulai dari pastry renyah hingga menu pendamping kopi pagi Anda.
+            </p>
+            <a href="menu.html?kategori=breakfast" class="category-link">
+              BREAKFAST &amp; BRUNCH <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <a href="menu.html?kategori=coffee" class="category-image-wrap">
+              <img
+                src="assets/images/cat-coffee.jpg"
+                alt="Barista menyeduh kopi V60 pour-over dengan teko leher angsa"
+                class="category-image"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="category-title">FRESH COFFEE &amp; NON-KOPI</h3>
+            <p class="category-desc">
+              Diseduh segar sesuai pesanan dengan teknik manual brew, espresso, serta pilihan minuman non-kopi dalam varian Hot maupun Ice.
+            </p>
+            <a href="menu.html?kategori=coffee" class="category-link">
+              LIHAT MENU MINUMAN <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Banner Pembatas Full-Bleed -->
+    <section class="divider-banner" aria-label="Slogan Kopi Senja">
+      <div class="divider-overlay" aria-hidden="true"></div>
+      <div class="divider-content">
+        <p class="divider-text">JADIKAN HARIMU LEBIH ISTIMEWA</p>
+      </div>
+    </section>
+
+    <!-- Section 4 & 5: Story Sections (Latar Krem #ebe7de) -->
+    <section class="story-wrapper">
+      <!-- Story 1: Jam Buka -->
+      <div class="container story-block" id="jam-buka">
+        <div class="story-text">
+          <p class="story-eyebrow">BUKA SETIAP HARI</p>
+          <h2 class="story-heading">KAMI HADIR SETIAP HARI MULAI PUKUL 07.00.</h2>
+          <p class="story-body">
+            Mulai pagi Anda dengan secangkir kopi hangat hingga menemani obrolan santai sampai malam pukul 23.00 WIB dalam suasana yang nyaman dan akrab.
+          </p>
+        </div>
+        <div class="story-media">
+          <img
+            src="assets/images/story-interior-1.jpg"
+            alt="Interior kafe Kopi Senja dengan meja kursi kayu dan pencahayaan alami"
+            class="story-image"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Story 2: Suasana -->
+      <div class="container story-block story-block-reverse" id="suasana">
+        <div class="story-media">
+          <img
+            src="assets/images/story-interior-2.jpg"
+            alt="Secangkir latte hangat bersama croissant dan sourdough di meja kafe"
+            class="story-image"
+            loading="lazy"
+          />
+        </div>
+        <div class="story-text">
+          <p class="story-eyebrow">DATANG KEMBALI</p>
+          <h2 class="story-heading">DATANG UNTUK KOPI, KEMBALI KARENA SUASANA.</h2>
+          <p class="story-body">
+            Setiap sudut ruang dirancang untuk menghadirkan ketenangan—baik untuk bekerja dengan fokus, berbincang bersama sahabat, maupun sekadar menikmati senja di Surakarta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Banner CTA Bawah -->
+    <section class="cta-section" id="lokasi">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-overlay" aria-hidden="true"></div>
+          <div class="cta-content">
+            <p class="cta-eyebrow">Kopi Pilihan &amp; Sajian Hangat</p>
+            <h2 class="cta-heading">KUNJUNGI KOPI SENJA</h2>
+            <p class="cta-address">Surakarta, Jawa Tengah · Setiap Hari 07.00 – 23.00 WIB</p>
+            <div class="cta-buttons">
+              <a
+                href="https://wa.me/6285713142358"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-light-tinted"
+              >
+                0857-1314-2358
+              </a>
+              <a href="lokasi.html" class="btn btn-white">
+                BUKA HALAMAN LOKASI
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

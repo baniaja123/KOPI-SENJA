@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Blog Kopi Senja: catatan seputar metode seduh manual brew, pemilihan biji kopi Nusantara, serta cerita suasana kedai di Surakarta."
+  />
+  <title>Blog &amp; Cerita Kopi – Kopi Senja</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-kopi-senja.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <site-header active="blog"></site-header>
+
+  <main>
+    <section
+      class="page-hero"
+      style="background-image: url('assets/images/cat-coffee.jpg');"
+    >
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="page-hero-eyebrow">Jurnal &amp; Catatan Seduh</p>
+        <h1 class="page-hero-title">BLOG KOPI SENJA</h1>
+        <p class="page-hero-desc">
+          Kumpulan cerita seputar biji kopi Nusantara, teknik seduh harian, dan kisah kecil di sudut Surakarta.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="section-header-inline">
+          <div>
+            <p class="story-eyebrow">Artikel Terbaru</p>
+            <h2 class="story-heading" style="margin-bottom: 0;">BACAAN TEMAN NGOPI</h2>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
