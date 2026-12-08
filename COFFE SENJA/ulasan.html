@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Ulasan dan testimoni tamu tentang rasa kopi, sajian pastry, pelayanan barista, dan suasana hangat di Kopi Senja Surakarta."
+  />
+  <title>Ulasan Pelanggan – Kopi Senja</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-kopi-senja.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <site-header active="ulasan"></site-header>
+
+  <main>
+    <section
+      class="page-hero"
+      style="background-image: url('assets/images/story-interior-1.jpg');"
+    >
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="page-hero-eyebrow">Cerita dari Tamu Kami</p>
+        <h1 class="page-hero-title">ULASAN PELANGGAN</h1>
+        <p class="page-hero-desc">
+          Kesan dan pengalaman para penikmat kopi yang telah meluangkan waktunya di Kopi Senja.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="review-summary">
+          <div>
+            <p class="story-eyebrow" style="margin-bottom: 6px;">Ringkasan Penilaian</p>
+            <div class="rating-score">
+              <span class="rating-big">4.8</span>
+              <div>
+                <div class="rating-stars" aria-label="4.8 dari 5 bintang">★★★★★</div>
+                <div class="review-date">Berdasarkan ulasan tamu kedai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter ulasan">
+            <button type="button" class="filter-btn is-active" data-filter-rating="all">
+              Semua Ulasan
+            </button>
+            <button type="button" class="filter-btn" data-filter-rating="5">
+              Bintang 5 Saja
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid" aria-live="polite"></div>
+
+        <div style="margin-top: 40px; text-align: center;">
+          <a
+            href="https://www.google.com/maps/search/?api=1&amp;query=Kopi+Senja+Surakarta"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            TULIS ULASAN DI GOOGLE MAPS
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

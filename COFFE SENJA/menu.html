@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Daftar menu lengkap Kopi Senja Surakarta: Best Seller, Menu Kopi (Hot &amp; Ice), Non-Kopi (Hot &amp; Ice), serta Breakfast &amp; Brunch."
+  />
+  <title>Menu Kami – Kopi Senja</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-kopi-senja.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <site-header active="menu"></site-header>
+
+  <main>
+    <section
+      class="page-hero"
+      style="background-image: url('assets/images/divider-bar.jpg');"
+    >
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="page-hero-eyebrow">Kopi, Non-Kopi &amp; Breakfast</p>
+        <h1 class="page-hero-title">MENU KAMI</h1>
+        <p class="page-hero-desc">
+          Pilih sajian Best Seller, Menu Kopi, Non-Kopi (Hot &amp; Ice), hingga Breakfast hangat, lalu tambahkan langsung ke keranjang untuk dipesan via WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="menu-controls">
+          <div class="menu-controls-row">
+            <div>
+              <p class="story-eyebrow" style="margin-bottom: 6px;">Kategori Menu</p>
+              <div class="filter-bar" role="group" aria-label="Filter kategori menu">
+                <button type="button" class="filter-btn is-active" data-filter-menu="all">
+                  Semua Menu
+                </button>
+                <button type="button" class="filter-btn" data-filter-menu="best-seller">
+                  Best Seller
+                </button>
+                <button type="button" class="filter-menu-sep filter-btn" data-filter-menu="coffee">
+                  Menu Kopi
+                </button>
+                <button type="button" class="filter-btn" data-filter-menu="non-coffee">
+                  Non-Kopi
+                </button>
+                <button type="button" class="filter-btn" data-filter-menu="breakfast">
+                  Breakfast
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="story-eyebrow" style="margin-bottom: 6px;">Pilihan Suhu</p>
+              <div class="filter-bar" role="group" aria-label="Filter suhu minuman">
+                <button type="button" class="filter-btn is-active" data-filter-temp="all">
+                  Semua Suhu
+                </button>
+                <button type="button" class="filter-btn" data-filter-temp="Hot">
+                  Hot
+                </button>
+                <button type="button" class="filter-btn" data-filter-temp="Ice">
+                  Ice
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="menuSections" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-cream">
+      <div class="container story-block">
+        <div class="story-text">
+          <p class="story-eyebrow">Pesan Lebih Praktis</p>
+          <h2 class="story-heading">INGIN RESERVASI ATAU PESAN DALAM JUMLAH BANYAK?</h2>
+          <p class="story-body">
+            Tambahkan menu favorit Anda ke keranjang di atas, atau hubungi barista kami langsung melalui WhatsApp untuk pemesanan paket meeting dan acara komunitas.
+          </p>
+          <div style="margin-top: 24px;">
+            <a
+              href="https://wa.me/6285713142358?text=Halo%20Kopi%20Senja,%20saya%20ingin%20bertanya%20mengenai%20menu."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              CHAT BARISTA VIA WHATSAPP
+            </a>
+          </div>
+        </div>
+        <div class="story-media">
+          <img
+            src="assets/images/cta-espresso.jpg"
+            alt="Barista Kopi Senja menyiapkan ekstraksi espresso"
+            class="story-image"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
