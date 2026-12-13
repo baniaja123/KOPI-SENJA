@@ -715,7 +715,7 @@
     });
   }
 
-  // 7. Contact / Reservation Form -> WhatsApp Redirect (No Back-End Needed)
+  // 7. Customer Complaint / Feedback Form -> WhatsApp Redirect (No Back-End Needed)
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
 
@@ -724,18 +724,55 @@
       event.preventDefault();
       const formData = new FormData(contactForm);
       const name = String(formData.get("name") || "").trim();
-      const topic = String(formData.get("topic") || "Pertanyaan Umum").trim();
-      const date = String(formData.get("visitDate") || "-").trim();
-      const guests = String(formData.get("guests") || "-").trim();
+      const email = String(formData.get("email") || "").trim();
+      const category = String(formData.get("category") || "").trim();
+      const date = String(formData.get("visitDate") || "").trim();
+      const product = String(formData.get("product") || "").trim();
+      const orderNumber = String(formData.get("orderNumber") || "").trim();
       const message = String(formData.get("message") || "").trim();
 
+      if (!name) {
+        contactForm.elements.name.focus();
+        return;
+      }
+
+      const emailInput = contactForm.elements.email;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.setCustomValidity("Masukkan alamat email yang valid.");
+        emailInput.reportValidity();
+        return;
+      }
+      emailInput.setCustomValidity("");
+
+      if (!category) {
+        contactForm.elements.category.focus();
+        return;
+      }
+
+      const messageInput = contactForm.elements.message;
+      if (!message) {
+        messageInput.setCustomValidity("Detail komplain atau masukan wajib diisi.");
+        messageInput.reportValidity();
+        return;
+      }
+      messageInput.setCustomValidity("");
+      emailInput.addEventListener("input", () => emailInput.setCustomValidity(""));
+      messageInput.addEventListener("input", () => messageInput.setCustomValidity(""));
+
       const textLines = [
-        `Halo *Kopi Senja*, saya *${name}*.`,
-        `Keperluan: ${topic}`,
-        date ? `Rencana Kunjungan: ${date}` : "",
-        guests ? `Jumlah Tamu: ${guests}` : "",
-        `Pesan: ${message}`,
-      ].filter(Boolean);
+        "*KOMPLAIN / MASUKAN PELANGGAN COFFEE SHOP*",
+        "",
+        `Nama: ${name}`,
+        `Email: ${email}`,
+        `Kategori Komplain: ${category}`,
+        `Tanggal Kunjungan: ${date || "-"}`,
+        `Produk yang Dipesan: ${product || "-"}`,
+        `Nomor Pesanan: ${orderNumber || "-"}`,
+        "Detail Komplain:",
+        message,
+        "",
+        "Mohon segera ditindaklanjuti. Terima kasih.",
+      ];
 
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
         textLines.join("\n")
@@ -744,7 +781,7 @@
       if (formFeedback) {
         formFeedback.hidden = false;
         formFeedback.textContent =
-          "Pesan Anda sudah disiapkan. Membuka WhatsApp Kopi Senja...";
+          "Komplain atau masukan Anda sudah disiapkan. Membuka WhatsApp Kopi Senja...";
       }
 
       window.open(waUrl, "_blank", "noopener,noreferrer");

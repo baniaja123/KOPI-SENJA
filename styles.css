@@ -1242,6 +1242,13 @@ button {
   color: var(--color-mono-1);
 }
 
+.form-label-optional {
+  color: var(--color-featured-accessible);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
 .form-input,
 .form-select,
 .form-textarea {

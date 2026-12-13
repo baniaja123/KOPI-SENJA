@@ -90,10 +90,10 @@
           </div>
 
           <div class="contact-form-card">
-            <p class="story-eyebrow">Formulir Cepat</p>
-            <h2 class="story-heading" style="font-size: 32px;">KIRIM PESAN / RESERVASI</h2>
+            <p class="story-eyebrow">Suara Pelanggan</p>
+            <h2 class="story-heading" style="font-size: 32px;">KOMPLAIN &amp; MASUKAN PELANGGAN</h2>
             <p class="story-body" style="margin-bottom: 24px;">
-              Isi detail di bawah ini lalu klik tombol kirim. Pesan Anda akan langsung terformat rapi untuk dikirim melalui WhatsApp.
+              Ceritakan pengalaman Anda agar tim Kopi Senja dapat menindaklanjuti dengan segera dan memberikan pelayanan yang lebih baik.
             </p>
 
             <form id="contactForm">
@@ -111,54 +111,82 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="topicSelect" class="form-label">Keperluan</label>
-                  <select id="topicSelect" name="topic" class="form-select">
-                    <option value="Reservasi Meja">Reservasi Meja</option>
-                    <option value="Pemesanan Menu &amp; Pastry">Pemesanan Menu &amp; Pastry</option>
-                    <option value="Acara / Komunitas">Acara / Komunitas</option>
-                    <option value="Pertanyaan Umum">Pertanyaan Umum</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="dateInput" class="form-label">Rencana Tanggal &amp; Jam</label>
+                  <label for="emailInput" class="form-label">Email</label>
                   <input
-                    id="dateInput"
-                    name="visitDate"
-                    type="text"
+                    id="emailInput"
+                    name="email"
+                    type="email"
                     class="form-input"
-                    placeholder="Misal: Sabtu, 17.00 WIB"
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="guestsInput" class="form-label">Jumlah Orang</label>
-                  <input
-                    id="guestsInput"
-                    name="guests"
-                    type="number"
-                    min="1"
-                    max="50"
-                    class="form-input"
-                    placeholder="Misal: 4"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
                   />
                 </div>
 
                 <div class="form-group form-group-full">
-                  <label for="messageInput" class="form-label">Catatan / Pesan</label>
+                  <label for="categorySelect" class="form-label">Kategori Komplain</label>
+                  <select id="categorySelect" name="category" class="form-select" required>
+                    <option value="" selected disabled>Pilih kategori komplain atau masukan</option>
+                    <option value="Komplain Kualitas Kopi atau Minuman">Komplain Kualitas Kopi atau Minuman</option>
+                    <option value="Komplain Rasa dan Kualitas Makanan">Komplain Rasa dan Kualitas Makanan</option>
+                    <option value="Pesanan Tidak Sesuai">Pesanan Tidak Sesuai</option>
+                    <option value="Pesanan Terlambat Disajikan">Pesanan Terlambat Disajikan</option>
+                    <option value="Pelayanan Karyawan Kurang Memuaskan">Pelayanan Karyawan Kurang Memuaskan</option>
+                    <option value="Kebersihan Area Coffee Shop">Kebersihan Area Coffee Shop</option>
+                    <option value="Fasilitas dan Kenyamanan Tempat">Fasilitas dan Kenyamanan Tempat</option>
+                    <option value="Harga dan Pembayaran">Harga dan Pembayaran</option>
+                    <option value="Komplain Lainnya">Komplain Lainnya</option>
+                    <option value="Kritik dan Saran">Kritik dan Saran</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="dateInput" class="form-label">Tanggal Kunjungan</label>
+                  <input
+                    id="dateInput"
+                    name="visitDate"
+                    type="date"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="productInput" class="form-label">Nama Produk yang Dipesan</label>
+                  <input
+                    id="productInput"
+                    name="product"
+                    type="text"
+                    class="form-input"
+                    placeholder="Contoh: Espresso atau Croissant"
+                  />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="orderInput" class="form-label">Nomor Pesanan <span class="form-label-optional">(Opsional)</span></label>
+                  <input
+                    id="orderInput"
+                    name="orderNumber"
+                    type="text"
+                    class="form-input"
+                    placeholder="Contoh: INV-001234"
+                  />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="messageInput" class="form-label">Jelaskan Keluhan atau Masukan Anda</label>
                   <textarea
                     id="messageInput"
                     name="message"
-                    rows="4"
+                    rows="5"
                     class="form-textarea"
-                    placeholder="Tuliskan permintaan tempat duduk atau pertanyaan Anda..."
+                    placeholder="Ceritakan secara detail pengalaman atau kendala yang Anda alami selama berkunjung ke coffee shop kami..."
                     required
                   ></textarea>
                 </div>
               </div>
 
               <button type="submit" class="btn btn-primary" style="width: 100%;">
-                KIRIM VIA WHATSAPP
+                KIRIM KOMPLAIN VIA WHATSAPP
               </button>
               <div class="form-feedback" id="formFeedback" hidden></div>
             </form>
