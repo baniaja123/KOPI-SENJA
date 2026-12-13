@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140" role="img" aria-label="Logo Kopi Senja">
+  <!-- Minimalist warm sunset horizon + coffee cup emblem -->
+  <g fill="none" stroke="#c7a17a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sunset arc -->
+    <path d="M58 58 A52 52 0 0 1 162 58" opacity="0.9"/>
+    <!-- Subtle steam lines -->
+    <path d="M98 30 C94 23, 102 18, 98 12" stroke="#ebe7de" stroke-width="2" opacity="0.85"/>
+    <path d="M110 28 C106 20, 114 15, 110 8" stroke="#ebe7de" stroke-width="2" opacity="0.85"/>
+    <path d="M122 30 C118 23, 126 18, 122 12" stroke="#ebe7de" stroke-width="2" opacity="0.85"/>
+    <!-- Coffee cup -->
+    <path d="M84 42 H134 V64 C134 78 123 86 109 86 C95 86 84 78 84 64 Z" fill="rgba(48, 39, 28, 0.55)" stroke="#ebe7de" stroke-width="2.5"/>
+    <!-- Cup handle -->
+    <path d="M134 48 H141 C146 48 149 52 149 57 C149 62 146 66 141 66 H134" stroke="#ebe7de" stroke-width="2.5"/>
+    <!-- Saucer line -->
+    <line x1="74" y1="92" x2="146" y2="92" stroke="#c7a17a" stroke-width="2.5"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="110" y="118" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-size="18" font-weight="600" letter-spacing="4">KOPI SENJA</text>
+  <text x="110" y="133" text-anchor="middle" fill="#c7a17a" font-family="Open Sans, sans-serif" font-size="9" font-weight="600" letter-spacing="3">SURAKARTA</text>
+</svg>

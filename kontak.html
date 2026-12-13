@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Hubungi Kopi Senja Surakarta melalui WhatsApp, Instagram @iamban11, email, atau kirim reservasi meja langsung dari halaman ini."
+  />
+  <title>Hubungi Kami – Kopi Senja</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-kopi-senja.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <site-header active="kontak"></site-header>
+
+  <main>
+    <section
+      class="page-hero"
+      style="background-image: url('assets/images/story-interior-2.jpg');"
+    >
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="page-hero-eyebrow">Terhubung dengan Kami</p>
+        <h1 class="page-hero-title">HUBUNGI KAMI</h1>
+        <p class="page-hero-desc">
+          Punya pertanyaan, ingin reservasi meja, atau memesan paket kopi acara? Kirim pesan langsung ke tim kami.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="location-details">
+            <div>
+              <p class="story-eyebrow">Saluran Resmi</p>
+              <h2 class="story-heading" style="font-size: 32px;">KONTAK LANGSUNG</h2>
+              <ul class="detail-list">
+                <li>
+                  <span class="detail-label">WhatsApp</span>
+                  <a
+                    href="https://wa.me/6285713142358"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="detail-value"
+                  >
+                    0857-1314-2358
+                  </a>
+                </li>
+                <li>
+                  <span class="detail-label">Instagram</span>
+                  <a
+                    href="https://instagram.com/iamban11"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="detail-value"
+                  >
+                    @iamban11
+                  </a>
+                </li>
+                <li>
+                  <span class="detail-label">Email</span>
+                  <a href="mailto:masbaniajalah@gmail.com" class="detail-value">
+                    masbaniajalah@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <span class="detail-label">Alamat &amp; Jam Buka</span>
+                  <span class="detail-value">Surakarta, Jawa Tengah · 07.00 – 23.00 WIB</span>
+                </li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/6285713142358"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              CHAT WHATSAPP SEKARANG
+            </a>
+          </div>
+
+          <div class="contact-form-card">
+            <p class="story-eyebrow">Formulir Cepat</p>
+            <h2 class="story-heading" style="font-size: 32px;">KIRIM PESAN / RESERVASI</h2>
+            <p class="story-body" style="margin-bottom: 24px;">
+              Isi detail di bawah ini lalu klik tombol kirim. Pesan Anda akan langsung terformat rapi untuk dikirim melalui WhatsApp.
+            </p>
+
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="nameInput" class="form-label">Nama Anda</label>
+                  <input
+                    id="nameInput"
+                    name="name"
+                    type="text"
+                    class="form-input"
+                    placeholder="Contoh: Budi Santoso"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="topicSelect" class="form-label">Keperluan</label>
+                  <select id="topicSelect" name="topic" class="form-select">
+                    <option value="Reservasi Meja">Reservasi Meja</option>
+                    <option value="Pemesanan Menu &amp; Pastry">Pemesanan Menu &amp; Pastry</option>
+                    <option value="Acara / Komunitas">Acara / Komunitas</option>
+                    <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="dateInput" class="form-label">Rencana Tanggal &amp; Jam</label>
+                  <input
+                    id="dateInput"
+                    name="visitDate"
+                    type="text"
+                    class="form-input"
+                    placeholder="Misal: Sabtu, 17.00 WIB"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="guestsInput" class="form-label">Jumlah Orang</label>
+                  <input
+                    id="guestsInput"
+                    name="guests"
+                    type="number"
+                    min="1"
+                    max="50"
+                    class="form-input"
+                    placeholder="Misal: 4"
+                  />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="messageInput" class="form-label">Catatan / Pesan</label>
+                  <textarea
+                    id="messageInput"
+                    name="message"
+                    rows="4"
+                    class="form-textarea"
+                    placeholder="Tuliskan permintaan tempat duduk atau pertanyaan Anda..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                KIRIM VIA WHATSAPP
+              </button>
+              <div class="form-feedback" id="formFeedback" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
