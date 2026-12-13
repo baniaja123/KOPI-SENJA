@@ -24,6 +24,18 @@
   <main>
     <!-- Section 1: Hero Banner -->
     <section class="hero-section" id="beranda" aria-label="Hero Kopi Senja">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/images/hero-bg.jpg"
+        aria-hidden="true"
+      >
+        <source src="assets/videos/iklan-kopi-senja.mp4" type="video/mp4" />
+      </video>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
         <img
@@ -92,62 +104,30 @@
       </div>
     </section>
 
-    <!-- Section 3: Video Promosi & Cerita Kopi Senja -->
-    <section class="video-showcase-section" id="video-senja" aria-label="Video Kopi Senja">
+    <!-- Section 3: Video Cerita Kopi -->
+    <section class="story-video-section" id="video-senja" aria-label="Video cerita Kopi Senja">
       <div class="container">
         <div class="section-header-inline">
           <div>
-            <p class="story-eyebrow">Video Cerita &amp; Seduhan</p>
-            <h2 class="story-heading" style="margin-bottom: 0;">SEJENAK BERSAMA KOPI SENJA</h2>
+            <p class="story-eyebrow">Cerita Dari Setiap Cangkir</p>
+            <h2 class="story-heading" style="margin-bottom: 0;">SENJA DIMULAI DARI SECANGKIR KOPI</h2>
           </div>
           <p class="menu-section-sub">
-            Dari proses ekstraksi espresso, seduhan V60, hingga hangatnya suasana menikmati kopi di Surakarta.
+            Nikmati hangatnya momen kopi yang menghadirkan ketenangan di akhir hari.
           </p>
         </div>
 
-        <div class="video-player-card">
-          <div class="video-stage">
-            <canvas
-              id="senjaVideoCanvas"
-              class="video-canvas"
-              width="1280"
-              height="720"
-              aria-label="Video promosi Kopi Senja Surakarta"
-            ></canvas>
-            <div class="video-progress-track" aria-hidden="true">
-              <div class="video-progress-fill" id="videoProgressBar"></div>
-            </div>
-          </div>
-
-          <div class="video-controls-bar">
-            <div class="video-actions-left">
-              <button type="button" class="btn btn-primary video-ctrl-btn" id="videoPlayBtn">
-                JEDA VIDEO
-              </button>
-              <button type="button" class="btn btn-outline-dark video-ctrl-btn" id="videoMuteBtn">
-                MUSIK: MATI
-              </button>
-              <button type="button" class="btn btn-outline-dark video-ctrl-btn" id="videoRestartBtn">
-                ULANG
-              </button>
-              <span class="video-time" id="videoTimeLabel">00:00 / 00:25</span>
-            </div>
-
-            <button type="button" class="btn btn-outline-dark video-ctrl-btn" id="videoDownloadBtn">
-              UNDUH VIDEO (.WEBM)
-            </button>
-          </div>
-
-          <div class="video-chapters" role="group" aria-label="Pilih adegan video">
-            <button type="button" class="filter-btn is-active" data-video-scene="0">01 · Iklan Brand</button>
-            <button type="button" class="filter-btn" data-video-scene="1">02 · Proses Espresso</button>
-            <button type="button" class="filter-btn" data-video-scene="2">03 · Seduh V60</button>
-            <button type="button" class="filter-btn" data-video-scene="3">04 · Kopi &amp; Non-Kopi</button>
-            <button type="button" class="filter-btn" data-video-scene="4">05 · Momen Menikmati</button>
-            <button type="button" class="filter-btn" data-video-scene="5">06 · Kunjungi Kami</button>
-          </div>
-
-          <div class="form-feedback" id="videoStatusNote" hidden style="margin-top: 14px;"></div>
+        <div class="story-video-card">
+          <video
+            class="story-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/images/cat-coffee.jpg"
+          >
+            <source src="assets/videos/kopi-senja-story.mp4" type="video/mp4" />
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
         </div>
       </div>
     </section>
