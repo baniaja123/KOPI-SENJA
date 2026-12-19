@@ -90,13 +90,47 @@
           </div>
 
           <div class="contact-form-card">
-            <p class="story-eyebrow">Suara Pelanggan</p>
-            <h2 class="story-heading" style="font-size: 32px;">KOMPLAIN &amp; MASUKAN PELANGGAN</h2>
-            <p class="story-body" style="margin-bottom: 24px;">
-              Ceritakan pengalaman Anda agar tim Kopi Senja dapat menindaklanjuti dengan segera dan memberikan pelayanan yang lebih baik.
+            <div class="contact-form-header">
+              <div>
+                <p class="story-eyebrow">Suara Pelanggan</p>
+                <h2 class="story-heading" style="font-size: 32px;">FORMULIR KOMPLAIN &amp; MASUKAN</h2>
+              </div>
+              <span class="response-badge">GARANSI RESPONS 1×24 JAM</span>
+            </div>
+            <p class="story-body contact-form-intro">
+              Setiap laporan ditangani dengan perhatian agar pengalaman kunjungan berikutnya menjadi lebih baik.
             </p>
 
             <form id="contactForm">
+              <div class="form-section">
+                <p class="form-section-title">Pilih Topik Layanan</p>
+                <div class="category-chips" aria-label="Pilih kategori komplain">
+                  <button type="button" class="category-chip is-active" data-category="Komplain Kualitas Kopi atau Minuman" data-menu-filter="drinks">Kopi &amp; Minuman</button>
+                  <button type="button" class="category-chip" data-category="Komplain Rasa dan Kualitas Makanan" data-menu-filter="breakfast">Makanan</button>
+                  <button type="button" class="category-chip" data-category="Pesanan Tidak Sesuai" data-menu-filter="all">Pesanan</button>
+                  <button type="button" class="category-chip" data-category="Pelayanan Karyawan Kurang Memuaskan" data-menu-filter="all">Pelayanan</button>
+                  <button type="button" class="category-chip" data-category="Kritik dan Saran" data-menu-filter="all">Saran &amp; Masukan</button>
+                </div>
+              </div>
+
+              <div class="form-section complaint-menu-section">
+                <div class="form-section-head">
+                  <div>
+                    <p class="form-section-title">Pilih Produk yang Dikomplain</p>
+                    <p class="form-section-help">Geser untuk melihat pilihan menu.</p>
+                  </div>
+                  <button type="button" class="clear-product-btn" id="clearProductBtn" hidden>Hapus Pilihan</button>
+                </div>
+                <div class="menu-picker-tabs" role="group" aria-label="Filter jenis menu">
+                  <button type="button" class="menu-picker-tab is-active" data-menu-filter="all">Semua Menu</button>
+                  <button type="button" class="menu-picker-tab" data-menu-filter="coffee">Kopi</button>
+                  <button type="button" class="menu-picker-tab" data-menu-filter="non-coffee">Non-Kopi</button>
+                  <button type="button" class="menu-picker-tab" data-menu-filter="breakfast">Makanan</button>
+                </div>
+                <div id="complaintMenuGrid" class="complaint-menu-grid" aria-live="polite"></div>
+                <p class="menu-picker-selection" id="selectedProductStatus">Belum ada produk dipilih.</p>
+              </div>
+
               <div class="form-grid">
                 <div class="form-group">
                   <label for="nameInput" class="form-label">Nama Anda</label>
@@ -157,7 +191,7 @@
                     name="product"
                     type="text"
                     class="form-input"
-                    placeholder="Contoh: Espresso atau Croissant"
+                    placeholder="Pilih dari foto atau ketik nama produk"
                   />
                 </div>
 

@@ -720,6 +720,171 @@
   const formFeedback = document.getElementById("formFeedback");
 
   if (contactForm) {
+    const categorySelect = contactForm.elements.category;
+    const categoryChips = contactForm.querySelectorAll("[data-category]");
+    const complaintMenuGrid = document.getElementById("complaintMenuGrid");
+    const productInput = document.getElementById("productInput");
+    const clearProductBtn = document.getElementById("clearProductBtn");
+    const selectedProductStatus = document.getElementById("selectedProductStatus");
+    const menuItems = Array.isArray(DATA.menu) ? DATA.menu : [];
+
+    const renderComplaintMenu = (filter = "coffee") => {
+      if (!complaintMenuGrid) return;
+      complaintMenuGrid.replaceChildren();
+
+      let items = menuItems;
+      if (filter === "coffee" || filter === "non-coffee" || filter === "breakfast") {
+        items = menuItems.filter((item) => item.category === filter);
+      } else if (filter === "drinks") {
+        items = menuItems.filter(
+          (item) => item.category === "coffee" || item.category === "non-coffee"
+        );
+      }
+
+      const pickerTabs = contactForm.querySelectorAll(".menu-picker-tab");
+      pickerTabs.forEach((tab) => {
+        tab.classList.toggle("is-active", tab.dataset.menuFilter === filter);
+        tab.setAttribute("aria-pressed", String(tab.dataset.menuFilter === filter));
+      });
+
+      items.forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "complaint-menu-item";
+        button.dataset.productName = item.name;
+        button.setAttribute("aria-pressed", "false");
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.name;
+        image.loading = "lazy";
+
+        const copy = document.createElement("span");
+        copy.className = "complaint-menu-item-copy";
+
+        const name = document.createElement("span");
+        name.className = "complaint-menu-item-name";
+        name.textContent = item.name;
+
+        const price = document.createElement("span");
+        price.className = "complaint-menu-item-price";
+        price.textContent = item.price;
+
+        copy.append(name, price);
+        button.append(image, copy);
+
+        button.addEventListener("click", () => {
+          complaintMenuGrid
+            .querySelectorAll(".complaint-menu-item")
+            .forEach((menuButton) => {
+              menuButton.classList.remove("is-selected");
+              menuButton.setAttribute("aria-pressed", "false");
+            });
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+          if (productInput) productInput.value = item.name;
+          if (clearProductBtn) clearProductBtn.hidden = false;
+          if (selectedProductStatus) {
+            selectedProductStatus.textContent = `Dipilih: ${item.name} · ${item.price}`;
+          }
+        });
+
+        complaintMenuGrid.appendChild(button);
+      });
+
+      if (items.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "menu-picker-selection";
+        empty.textContent = "Menu untuk kategori ini belum tersedia.";
+        complaintMenuGrid.appendChild(empty);
+      }
+    };
+
+    contactForm.querySelectorAll(".menu-picker-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        renderComplaintMenu(tab.dataset.menuFilter || "all");
+      });
+    });
+
+    categoryChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        categoryChips.forEach((item) => item.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        categorySelect.value = chip.dataset.category;
+        if (productInput) productInput.value = "";
+        if (clearProductBtn) clearProductBtn.hidden = true;
+        if (selectedProductStatus) {
+          selectedProductStatus.textContent = "Belum ada produk dipilih.";
+        }
+        renderComplaintMenu(chip.dataset.menuFilter || "all");
+      });
+    });
+
+    categorySelect.addEventListener("change", () => {
+      categoryChips.forEach((chip) => {
+        chip.classList.toggle("is-active", chip.dataset.category === categorySelect.value);
+      });
+      const matchingChip = Array.from(categoryChips).find(
+        (chip) => chip.dataset.category === categorySelect.value
+      );
+      if (productInput) productInput.value = "";
+      if (clearProductBtn) clearProductBtn.hidden = true;
+      if (selectedProductStatus) {
+        selectedProductStatus.textContent = "Belum ada produk dipilih.";
+      }
+      renderComplaintMenu(matchingChip?.dataset.menuFilter || "all");
+    });
+
+    if (clearProductBtn) {
+      clearProductBtn.addEventListener("click", () => {
+        if (productInput) productInput.value = "";
+        clearProductBtn.hidden = true;
+        if (selectedProductStatus) {
+          selectedProductStatus.textContent = "Belum ada produk dipilih.";
+        }
+        complaintMenuGrid
+          ?.querySelectorAll(".complaint-menu-item")
+          .forEach((button) => {
+            button.classList.remove("is-selected");
+            button.setAttribute("aria-pressed", "false");
+          });
+      });
+    }
+
+    if (productInput) {
+      productInput.addEventListener("input", () => {
+        const manualValue = productInput.value.trim();
+        if (!manualValue) {
+          if (clearProductBtn) clearProductBtn.hidden = true;
+          if (selectedProductStatus) {
+            selectedProductStatus.textContent = "Belum ada produk dipilih.";
+          }
+          complaintMenuGrid
+            ?.querySelectorAll(".complaint-menu-item")
+            .forEach((button) => {
+              button.classList.remove("is-selected");
+              button.setAttribute("aria-pressed", "false");
+            });
+          return;
+        }
+
+        complaintMenuGrid
+          ?.querySelectorAll(".complaint-menu-item")
+          .forEach((button) => {
+            const isMatching =
+              button.dataset.productName?.toLowerCase() === manualValue.toLowerCase();
+            button.classList.toggle("is-selected", isMatching);
+            button.setAttribute("aria-pressed", String(isMatching));
+          });
+        if (clearProductBtn) clearProductBtn.hidden = false;
+        if (selectedProductStatus) {
+          selectedProductStatus.textContent = `Produk ditulis manual: ${manualValue}`;
+        }
+      });
+    }
+
+    renderComplaintMenu("drinks");
+
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const formData = new FormData(contactForm);
